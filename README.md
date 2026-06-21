@@ -34,6 +34,11 @@ git clone https://github.com/chenweixin/creator_skills.git
 ln -s "$(pwd)/creator_skills/skills/article-illustration" ~/.claude/skills/article-illustration
 ```
 
+> **生图能力前置要求（`article-illustration`）**：该 skill 必须用图像生成模型出图。
+> - **Codex**：直接用内置 `image-gen`，无需额外配置。
+> - **Claude Code**：本身不含生图能力，需先连接一个生图类 MCP（如包装 Flux / DALL·E / Gemini-image / SDXL 的 MCP server）；未配置时 skill 会提示并停止，不会退化成代码绘图。
+> - 也可在对话里显式指定要用的生图工具，skill 会优先用你指定的。
+
 ### 使用
 
 skill 安装后由 Agent 按 `description` 自动触发，也可显式调用。以 `article-illustration` 为例：
